@@ -26,8 +26,8 @@ jobs:
       - name: Fetch locked crates
         run: cargo fetch --locked
 
-      - name: Control: a short row then erase-in-line then X stays on row 0
+      - name: "Control: a short row then erase-in-line then X stays on row 0"
         run: cargo test --locked --offline --test erase_in_line_at_a_pending_wrap control_short_row_then_erase_then_print_stays_on_row -- --nocapture
 
-      - name: Assert erase-in-line at a pending wrap lets X replace the last cell
+      - name: "Assert erase-in-line at a pending wrap lets X replace the last cell"
         run: cargo test --locked --offline --test erase_in_line_at_a_pending_wrap erase_in_line_at_a_pending_wrap_lets_x_replace_the_last_cell -- --nocapture
