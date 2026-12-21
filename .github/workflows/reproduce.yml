@@ -1,0 +1,33 @@
+name: Reproduce erase-in-line at a pending wrap
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust 1.100.1
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --no-self-update
+          rustup default 1.100.1
+          rustc --version
+
+      - name: Verify alacritty_terminal 0.26.0 crate checksum
+        run: |
+          curl --fail --silent --show-error --location \
+            https://static.crates.io/crates/alacritty_terminal/alacritty_terminal-0.26.0.crate \
+            --output "$RUNNER_TEMP/alacritty_terminal-0.26.0.crate"
+          echo "bda177466b9524d59f1b12f0dd30b68696788e9992a7e959021c4a0ed96fcf59  $RUNNER_TEMP/alacritty_terminal-0.26.0.crate" | sha256sum --check -
+
+      - name: Fetch locked crates
+        run: cargo fetch --locked
+
+      - name: Control: a short row then erase-in-line then X stays on row 0
+        run: cargo test --locked --offline --test erase_in_line_at_a_pending_wrap control_short_row_then_erase_then_print_stays_on_row -- --nocapture
+
+      - name: Assert erase-in-line at a pending wrap lets X replace the last cell
+        run: cargo test --locked --offline --test erase_in_line_at_a_pending_wrap erase_in_line_at_a_pending_wrap_lets_x_replace_the_last_cell -- --nocapture

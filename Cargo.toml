@@ -1,0 +1,8 @@
+[package]
+name = "alacritty-terminal-erase-in-line-reproduction"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+alacritty_terminal = { version = "=0.26.0", default-features = false }
